@@ -3,6 +3,7 @@ import QtQuick.Controls
 import QtQuick.Shapes
 import Quickshell
 import qs.Commons
+import qs.Commons as Commons
 import qs.Ui
 
 // JobHunt for Omarchy: one bar icon with one quiet number, and a panel that
@@ -12,8 +13,8 @@ Panel {
   moduleName: "jobhunt.app"
   ipcTarget: "jobhunt.app"
 
-  readonly property color foreground: bar ? bar.foreground : Color.foreground
-  readonly property color urgent: bar ? bar.urgent : Color.urgent
+  readonly property color foreground: bar ? bar.foreground : Commons.Color.foreground
+  readonly property color urgent: bar ? bar.urgent : Commons.Color.urgent
   readonly property color dim: Qt.darker(foreground, 1.55)
   readonly property string fontFamily: bar ? bar.fontFamily : Style.font.family
   readonly property bool vertical: bar ? bar.vertical : false
@@ -655,7 +656,7 @@ Panel {
               description: "For shared screens. Names stay out of this panel."
               checked: jobhunt.hideCompany
               foreground: root.foreground
-              accent: Color.accent
+              accent: Commons.Color.accent
               fontFamily: root.fontFamily
               onClicked: root.persistSettings({ hideCompanyNames: !jobhunt.hideCompany })
             }
@@ -729,7 +730,7 @@ Panel {
       anchors.verticalCenter: parent.verticalCenter
       width: Style.spacing.md
       height: Style.spacing.md
-      color: Color.accent
+      color: Commons.Color.accent
     }
     PanelSectionHeader {
       text: parent.text
@@ -766,7 +767,7 @@ Panel {
         wrapMode: TextEdit.WrapAnywhere
         text: cmd.command
         color: root.foreground
-        selectionColor: Color.accent
+        selectionColor: Commons.Color.accent
         font.family: "monospace"
         font.pixelSize: Style.font.bodySmall
       }
@@ -858,7 +859,7 @@ Panel {
       if (level < 0) return "transparent"
       if (level === 0) return Qt.rgba(root.foreground.r, root.foreground.g, root.foreground.b, 0.10)
       var alpha = level === 1 ? 0.35 : (level === 2 ? 0.55 : (level === 3 ? 0.78 : 1.0))
-      return Qt.rgba(Color.accent.r, Color.accent.g, Color.accent.b, alpha)
+      return Qt.rgba(Commons.Color.accent.r, Commons.Color.accent.g, Commons.Color.accent.b, alpha)
     }
 
     Row {
